@@ -1,21 +1,27 @@
-import ResourceLoader from "./components/ResourceLoader";
+import DataSource from "./components/DataSource";
 import { UserInfo } from "./components/user-info";
 import { BookInfo } from "./components/book-info";
+import axios from "axios";
+
+const getDataByUrlFromServer = async (url) => {
+  const response = await axios.get(url);
+  return response.data;
+}
 
 function App() {
   return (
     <>
-     <ResourceLoader resourceName="user" resourceUrl="/users/2">
-      <UserInfo />
-    </ResourceLoader>
-    <hr/>
-    <ResourceLoader resourceName="user" resourceUrl="/users/3">
-      <UserInfo />
-    </ResourceLoader>
-     <hr/>
-    <ResourceLoader resourceName="book" resourceUrl="/books/3">
-      <BookInfo />
-    </ResourceLoader>
+      <DataSource resourceName="user" getData={() => getDataByUrlFromServer("/users/2")}>
+        <UserInfo />
+      </DataSource>
+      <hr />
+      <DataSource resourceName="user" getData={() => getDataByUrlFromServer("/users/2")}>
+        <UserInfo />
+      </DataSource>
+      <hr />
+      <DataSource resourceName="book"getData={() => getDataByUrlFromServer("/books/2")}>
+        <BookInfo />
+      </DataSource>
     </>
   );
 }
